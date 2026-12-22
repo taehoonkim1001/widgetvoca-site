@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6810714347">
+<title>위젯보카 받기</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="위젯보카">
+<meta property="og:title" content="위젯보카 받기">
+<meta property="og:description" content="외울 단어를 홈 화면 위젯에 띄워 두는 단어장. 아이폰 · 안드로이드.">
+<meta property="og:image" content="https://taehoonkim1001.github.io/widgetvoca-site/og.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="./">
+    <svg width="34" height="24" viewBox="0 0 34 24" fill="none" aria-hidden="true">
+      <path d="M4.2 8.58 L10.11 18.19 L13.67 11.58 L17.46 17.13 L21.16 8.58 L25.37 16.16 L29.8 5.81"
+            stroke="var(--accent)" stroke-width="6.6"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>위젯보카</span>
+  </a>
+  <h1>위젯보카 받기</h1>
+  <p class="lead">외울 단어를 홈 화면 위젯에 띄워 두는 단어장이에요.</p>
+  <div class="stores">
+    <a class="store-btn" id="ios" href="https://apps.apple.com/kr/app/id6810714347" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><small>아이폰</small>App Store에서 받기</span>
+    </a>
+    <a class="store-btn" id="android" href="https://play.google.com/store/apps/details?id=com.widgetvoca.widgetvoca" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><small>안드로이드</small>Google Play에서 받기</span>
+    </a>
+  </div>
+</header>
+</div>
+<script>
+// 글 · 영상마다 꼬리표만 바꿔 쓰는 받기 주소: get.html?f=nb21
+// 꼬리표는 스토어의 유입 표시로만 넘긴다. 이 쪽은 아무것도 저장하거나 보내지 않는다.
+(function () {
+  // App Store Connect의 제공자 번호(캠페인 링크의 pt). 비어 있으면 아이폰은 표시 없이 연다.
+  var PT = '';
+  var tag = (new URLSearchParams(location.search).get('f') || '')
+    .toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+  var ios = document.getElementById('ios');
+  var android = document.getElementById('android');
+  if (tag && PT) ios.href += '?pt=' + PT + '&ct=' + tag + '&mt=8';
+  if (tag) {
+    android.href += '&referrer=' + encodeURIComponent(
+      'utm_source=' + tag.split('-')[0] + '&utm_medium=link&utm_campaign=' + tag);
+  }
+  var ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) location.replace(ios.href);
+  else if (/Android/.test(ua)) location.replace(android.href);
+})();
+</script>
+</body>
+</html>
